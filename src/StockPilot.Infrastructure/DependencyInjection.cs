@@ -1,0 +1,3 @@
+using Microsoft.EntityFrameworkCore;using Microsoft.Extensions.Configuration;using Microsoft.Extensions.DependencyInjection;using StockPilot.Application.Abstractions;using StockPilot.Infrastructure.Persistence;using StockPilot.Infrastructure.Services;
+namespace StockPilot.Infrastructure;
+public static class DependencyInjection{public static IServiceCollection AddInfrastructure(this IServiceCollection s,IConfiguration c){var cs=c.GetConnectionString("StockPilot")??throw new InvalidOperationException("Connection string StockPilot is missing.");s.AddDbContext<StockPilotDbContext>(o=>o.UseSqlServer(cs));s.AddScoped<IProductService,ProductService>();s.AddScoped<IWorkspaceService,WorkspaceService>();s.AddScoped<IAppDataInitializer,AppDataInitializer>();return s;}}

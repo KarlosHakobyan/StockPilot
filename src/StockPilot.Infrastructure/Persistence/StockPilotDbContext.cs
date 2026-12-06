@@ -1,0 +1,7 @@
+using Microsoft.EntityFrameworkCore;
+using StockPilot.Domain.Entities;
+namespace StockPilot.Infrastructure.Persistence;
+public sealed class StockPilotDbContext(DbContextOptions<StockPilotDbContext> options):DbContext(options){
+ public DbSet<Product> Products=>Set<Product>();public DbSet<Category> Categories=>Set<Category>();public DbSet<Warehouse> Warehouses=>Set<Warehouse>();public DbSet<Supplier> Suppliers=>Set<Supplier>();public DbSet<Customer> Customers=>Set<Customer>();public DbSet<StockMovement> StockMovements=>Set<StockMovement>();
+ protected override void OnModelCreating(ModelBuilder b){base.OnModelCreating(b);b.Entity<Product>(e=>{e.HasKey(x=>x.Id);e.Property(x=>x.Sku).HasMaxLength(40).IsRequired();e.HasIndex(x=>x.Sku).IsUnique();e.Property(x=>x.Name).HasMaxLength(160).IsRequired();e.Property(x=>x.UnitPrice).HasPrecision(18,2);e.HasOne(x=>x.Category).WithMany().HasForeignKey(x=>x.CategoryId).OnDelete(DeleteBehavior.SetNull);});b.Entity<Category>(e=>{e.Property(x=>x.Name).HasMaxLength(100).IsRequired();e.HasIndex(x=>x.Name).IsUnique();});b.Entity<Warehouse>().Property(x=>x.Name).HasMaxLength(120).IsRequired();b.Entity<Supplier>().Property(x=>x.Name).HasMaxLength(160).IsRequired();b.Entity<Customer>().Property(x=>x.Name).HasMaxLength(160).IsRequired();b.Entity<StockMovement>(e=>{e.Property(x=>x.MovementType).HasMaxLength(30).IsRequired();e.HasOne(x=>x.Product).WithMany().HasForeignKey(x=>x.ProductId).OnDelete(DeleteBehavior.Restrict);});}
+}

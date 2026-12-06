@@ -1,0 +1,3 @@
+using StockPilot.Domain.Common;
+namespace StockPilot.Domain.Entities;
+public sealed class StockMovement:Entity {private StockMovement(){} public StockMovement(int productId,int quantity,string movementType,string? reference){if(quantity<=0)throw new ArgumentOutOfRangeException(nameof(quantity));ProductId=productId;Quantity=quantity;MovementType=movementType;Reference=reference;OccurredAtUtc=DateTime.UtcNow;}public int ProductId{get;private set;}public Product? Product{get;private set;}public int Quantity{get;private set;}public string MovementType{get;private set;}=string.Empty;public string? Reference{get;private set;}public DateTime OccurredAtUtc{get;private set;}}
